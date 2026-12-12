@@ -1,0 +1,7 @@
+{
+  "bucket_name": "",
+  "endpoint_url": "https://<ACCOUNT_ID>.r2.cloudflarestorage.com",
+  "access_key_id": "",
+  "secret_access_key": "",
+  "public_base_url": "https://<tu-cdn-o-worker>"
+}

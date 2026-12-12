@@ -29,6 +29,8 @@ class ScriptRunner:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT, # Merge stderr into stdout
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 env=env,
                 cwd=self.base_dir
             )
@@ -57,6 +59,8 @@ class ScriptRunner:
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 env=env,
                 cwd=self.base_dir,
                 bufsize=1, # Line buffered
@@ -73,7 +77,7 @@ class ScriptRunner:
             def _read_output(proc, t_id):
                 for line in proc.stdout:
                     if t_id in self.active_processes:
-                        self.active_processes[t_id]["logs"].append(line.rstrip('\\n'))
+                        self.active_processes[t_id]["logs"].append(line.rstrip('\r\n'))
                 proc.wait()
                 if t_id in self.active_processes:
                     if self.active_processes[t_id]["status"] != "cancelled":

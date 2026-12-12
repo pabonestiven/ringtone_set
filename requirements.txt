@@ -3,3 +3,5 @@ yt-dlp
 pydub
 gitpython
 audioop-lts
+boto3
+requests

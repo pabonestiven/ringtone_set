@@ -9,12 +9,12 @@ if exist ".venv\Scripts\python.exe" (
 ) else if exist "venv\Scripts\python.exe" (
     set "PY_CMD=venv\Scripts\python.exe"
 ) else (
-    where python >nul 2>nul
-    if %errorlevel%==0 (
+    python --version >nul 2>nul
+    if not errorlevel 1 (
         set "PY_CMD=python"
     ) else (
-        where py >nul 2>nul
-        if %errorlevel%==0 (
+        py -3 --version >nul 2>nul
+        if not errorlevel 1 (
             set "PY_CMD=py -3"
         )
     )

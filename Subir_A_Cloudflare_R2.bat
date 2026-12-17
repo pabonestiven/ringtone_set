@@ -32,7 +32,7 @@ if "%PY_CMD%"=="" (
 if not %errorlevel%==0 (
     echo [!] Instalando dependencias necesarias ^(boto3, requests^)...
     %PY_CMD% -m pip install -r requirements.txt
-    if not %errorlevel%==0 (
+    if errorlevel 1 (
         echo [ERROR] No se pudieron instalar las dependencias.
         echo.
         pause
